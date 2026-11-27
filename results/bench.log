@@ -1,0 +1,45 @@
+Python 3.12.3 on x86_64
+P1  m=   12 n=   10 A_recursiva   lcs=   10 cpu=0.000073s mem=1.0KiB ops=296
+P1  m=   12 n=   10 B_hirschberg  lcs=   10 cpu=0.000042s mem=2.9KiB ops=232
+P1  m=   12 n=   10 C_dinamica    lcs=   10 cpu=0.000013s mem=2.4KiB ops=120
+P2  m=  100 n=  103 B_hirschberg  lcs=   86 cpu=0.001026s mem=7.1KiB ops=20545
+P2  m=  100 n=  103 C_dinamica    lcs=   86 cpu=0.000406s mem=90.2KiB ops=10300
+P3  m=  500 n=  508 B_hirschberg  lcs=  430 cpu=0.019968s mem=21.8KiB ops=507562
+P3  m=  500 n=  508 C_dinamica    lcs=  430 cpu=0.014864s mem=2393.5KiB ops=254000
+P4  m= 1000 n=  981 B_hirschberg  lcs=  836 cpu=0.087174s mem=62.0KiB ops=1961148
+P4  m= 1000 n=  981 C_dinamica    lcs=  836 cpu=0.058661s mem=11777.3KiB ops=981000
+P5  m= 2000 n= 1994 B_hirschberg  lcs= 1677 cpu=0.463787s mem=165.9KiB ops=7974258
+P5  m= 2000 n= 1994 C_dinamica    lcs= 1677 cpu=0.296750s mem=54841.5KiB ops=3988000
+P6  m= 4000 n= 4034 B_hirschberg  lcs= 3367 cpu=3.511168s mem=393.2KiB ops=32268434
+P6  m= 4000 n= 4034 C_dinamica    lcs= 3367 cpu=1.940489s mem=236718.2KiB ops=16136000
+R2   A_recursiva  cpu=0.000012s ops=9
+R2   C_dinamica   cpu=0.000009s ops=4
+W2   A_recursiva  cpu=0.000013s ops=11
+W2   C_dinamica   cpu=0.000009s ops=4
+R4   A_recursiva  cpu=0.000022s ops=5
+R4   C_dinamica   cpu=0.000024s ops=16
+W4   A_recursiva  cpu=0.000088s ops=139
+W4   C_dinamica   cpu=0.000017s ops=16
+R6   A_recursiva  cpu=0.000025s ops=43
+R6   C_dinamica   cpu=0.000012s ops=30
+W6   A_recursiva  cpu=0.000613s ops=1847
+W6   C_dinamica   cpu=0.000010s ops=36
+R8   A_recursiva  cpu=0.000169s ops=497
+R8   C_dinamica   cpu=0.000016s ops=64
+W8   A_recursiva  cpu=0.014833s ops=25739
+W8   C_dinamica   cpu=0.000016s ops=64
+R10  A_recursiva  cpu=0.000103s ops=307
+R10  C_dinamica   cpu=0.000014s ops=100
+W10  A_recursiva  cpu=0.145901s ops=369511
+W10  C_dinamica   cpu=0.000026s ops=100
+R12  A_recursiva  cpu=0.005152s ops=16814
+R12  C_dinamica   cpu=0.000017s ops=144
+W12  A_recursiva  cpu=2.106355s ops=5408311
+W12  C_dinamica   cpu=0.000035s ops=144
+R14  A_recursiva  cpu=0.006090s ops=19068
+R14  C_dinamica   cpu=0.000028s ops=154
+W14  A_recursiva  cpu=35.252077s ops=80233199
+W14  C_dinamica   cpu=0.000021s ops=196
+R16  A_recursiva  cpu=0.083544s ops=279090
+R16  C_dinamica   cpu=0.000035s ops=256
+OK -> /home/asanchez/Code/forgejo/repositorios/UNIPRO-bachelor-informatica/asignaturas/diseno-avanzado-de-algoritmos/entregas/actividad-01/lcs-algoritmos/results

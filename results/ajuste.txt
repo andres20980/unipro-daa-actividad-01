@@ -1,0 +1,2 @@
+B_hirschberg: tiempo ~ (m·n)^1.24, memoria ~ (m·n)^0.70
+C_dinamica: tiempo ~ (m·n)^1.17, memoria ~ (m·n)^1.11
