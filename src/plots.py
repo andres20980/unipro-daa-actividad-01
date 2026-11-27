@@ -1,4 +1,4 @@
-# plots.py v1.0
+# plots.py v1.1
 """Charts and empirical complexity fit from results/*.csv."""
 
 from __future__ import annotations
@@ -11,6 +11,10 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+plt.rcParams.update({"font.size": 11, "legend.fontsize": 11, "axes.titlesize": 11,
+                     "axes.labelsize": 11, "xtick.labelsize": 11, "ytick.labelsize": 11})
+WIDTH_IN = 14.5 / 2.54  # printed width in the report: text renders at its true size
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 STYLE = {"A_recursiva": ("#c0392b", "o", "A · recursiva"),
@@ -31,7 +35,7 @@ def slope(xs: list[float], ys: list[float]) -> float:
 
 def main() -> None:
     rows = load("principal.csv")
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 3.8))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(WIDTH_IN, 3.4))
     fit_lines = []
     for v, (color, marker, label) in STYLE.items():
         r = [x for x in rows if x["version"] == v]
@@ -46,27 +50,32 @@ def main() -> None:
         if len(big) >= 2 and v != "A_recursiva":
             fit_lines.append(f"{v}: tiempo ~ (m·n)^{slope([mn[i] for i in big], [cpu[i] for i in big]):.2f}, "
                              f"memoria ~ (m·n)^{slope([mn[i] for i in big], [mem[i] for i in big]):.2f}")
-    ax1.set(xlabel="m · n", ylabel="tiempo de CPU (s)", title="Tiempo de CPU")
-    ax2.set(xlabel="m · n", ylabel="pico de memoria (KiB)", title="Memoria máxima")
+    ax1.set(xlabel="m · n", ylabel="tiempo de CPU (s)")
+    ax2.set(xlabel="m · n", ylabel="memoria máxima (KiB)")
     for ax in (ax1, ax2):
-        ax.grid(True, which="both", alpha=0.3)
-        ax.legend()
-    fig.tight_layout()
+        ax.grid(True, which="major", alpha=0.3)
+        ax.set_xticks([1e2, 1e4, 1e6])
+    handles, labels = ax1.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, handlelength=1.5, columnspacing=1.0)
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
     fig.savefig(RESULTS / "fig_principal.png", dpi=200)
 
     rec = load("recursiva.csv")
-    fig, ax = plt.subplots(figsize=(10, 3.4))
+    fig, ax = plt.subplots(figsize=(WIDTH_IN, 3.2))
     for caso, ls in (("peor", "-"), ("aleatorio", "--")):
-        for v, color in (("A_recursiva", "#c0392b"), ("C_dinamica", "#1e8449")):
-            r = [x for x in rec if x["caso"] == caso and x["version"] == v]
-            ax.semilogy([int(x["m"]) for x in r], [int(x["operaciones"]) for x in r], ls, marker="o",
-                        color=color, label=f"{STYLE[v][2]} ({caso})")
+        r = [x for x in rec if x["caso"] == caso and x["version"] == "A_recursiva"]
+        ax.semilogy([int(x["m"]) for x in r], [int(x["operaciones"]) for x in r], ls, marker="o",
+                    color="#c0392b", label=f"A, caso {'peor' if caso == 'peor' else 'medio'}")
+    r = [x for x in rec if x["caso"] == "peor" and x["version"] == "C_dinamica"]
+    ax.semilogy([int(x["m"]) for x in r], [int(x["operaciones"]) for x in r], "-", marker="^",
+                color="#1e8449", label="C (n² celdas)")
     ns = sorted({int(x["m"]) for x in rec if x["caso"] == "peor" and x["version"] == "A_recursiva"})
-    ax.semilogy(ns, [2 * math.comb(2 * n, n) - 1 for n in ns], ":", color="black", label="2·(2n)!/(n!)² − 1 (teórico)")
-    ax.set(xlabel="n (= m)", ylabel="operaciones (llamadas / celdas)", title="Crecimiento de la versión A")
-    ax.grid(True, which="both", alpha=0.3)
-    ax.legend(fontsize=8)
-    fig.tight_layout()
+    ax.semilogy(ns, [2 * math.comb(2 * n, n) - 1 for n in ns], ":", color="black", label="2·(2n)!/(n!)² − 1")
+    ax.set(xlabel="n (= m)", ylabel="llamadas / celdas")
+    ax.set_yticks([1e1, 1e3, 1e5, 1e7])
+    ax.grid(True, which="major", alpha=0.3)
+    fig.legend(loc="upper center", ncol=2, frameon=False, handlelength=2.2, columnspacing=1.2)
+    fig.tight_layout(rect=(0, 0, 1, 0.8))
     fig.savefig(RESULTS / "fig_recursiva.png", dpi=200)
 
     (RESULTS / "ajuste.txt").write_text("\n".join(fit_lines) + "\n")

@@ -36,7 +36,7 @@ results/          CSV, registro de ejecución y figuras
 Medido con Python 3.12 en x86_64 (`results/principal.csv`, `results/recursiva.csv`):
 
 - C evalúa exactamente m·n celdas y B, unas 2·m·n. Las dos son Θ(m·n) en tiempo.
-- Con 4.000 símbolos, C tarda ≈1,9 s y usa ≈231 MiB; B tarda ≈3,5 s y usa ≈0,4 MiB.
-- En el peor caso, el número de llamadas de A coincide exactamente con 2·(2n)!/(n!)² − 1 (n = 14: 80,2 millones de llamadas, 35 s).
+- Con 4.000 símbolos, C tarda ≈1,1 s y usa ≈231 MiB; B tarda ≈1,5 s y usa ≈0,4 MiB.
+- En el peor caso, el número de llamadas de A coincide exactamente con 2·(2n)!/(n!)² − 1 (n = 14: 80,2 millones de llamadas, ≈20 s).
 
 Autor: Andrés Sánchez Martín · UNIPRO · Diseño Avanzado de Algoritmos, Actividad 1.
